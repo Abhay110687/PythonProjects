@@ -51,6 +51,41 @@ class User:
             }
             # Append to the list
             self.items_list.append(item_data)
+            
+    def adduser(self):
+        
+        # Path to your existing XML file
+        xml_file = "UserMasterList.xml"
+        
+        # Parse the existing XML
+        tree = ET.parse(xml_file)
+        root = tree.getroot()
+        
+        # Create a new element (node)
+        new_node = ET.SubElement(root, "User")
+        
+        username = ET.SubElement(new_node, "username")
+        username.text = self.username
+        
+        
+        password = ET.SubElement(new_node, "password")
+        password.text = self.password
+        
+        """root.append(new_node)"""
+        
+        # Write the modified XML back to the file
+        tree.write(xml_file, encoding="utf-8", xml_declaration=True)
+        
+        print("New node added successfully.")
+        
+    
+    def chkuser(self):
+        for item in self.items_list:
+            
+            if (self.username == item["username"]):
+                return 1
+ 
+        return 0
 
             
 
