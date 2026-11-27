@@ -11,9 +11,9 @@ try:
 
   c= a/b
   
-  if (c> 5):
+  if (c> 100):
       #raising the Exception Explicitely
-      raise Exception("Result is greater than 5")
+      raise Exception("Result is greater than 100")
 
 except ZeroDivisionError:
     print("The Divisior is Zero, Please check!!!")
