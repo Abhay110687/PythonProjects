@@ -14,7 +14,7 @@ from tkinter import messagebox
 # Create main window
 root = tk.Tk()
 root.title("To-Do List")
-root.geometry("600x600")
+root.geometry("800x800")
 root.resizable(True, True)
 
 tasks = []
